@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Communication Skills Quiz - Class 9</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            text-align: center;
+        }
+        .quiz-container {
+            background: #fff;
+            width: 60%;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #999;
+        }
+        h2 {
+            color: #2c3e50;
+        }
+        .option {
+            display: block;
+            margin: 10px auto;
+            padding: 10px;
+            width: 80%;
+            border: 1px solid #333;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .option:hover {
+            background: #e6e6e6;
+        }
+        .btn {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #timer {
+            font-size: 18px;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h2>Communication Skills Quiz</h2>
+    <h3>Class 9</h3>
+    <p id="timer">Time Left: 10</p>
+    <h3 id="question"></h3>
+    <div id="options"></div>
+
+    <button class="btn" onclick="nextQuestion()">Next</button>
+    <button class="btn" onclick="skipQuestion()">Skip</button>
+    <button class="btn" onclick="endQuiz()">End</button>
+</div>
+
+<script>
+    const quiz = [
+        {
+            q: "What is communication?",
+            options: ["Exchange of ideas", "Reading books", "Watching TV"],
+            answer: 0
+        },
+        {
+            q: "Which is a verbal communication skill?",
+            options: ["Speaking", "Gestures", "Facial expression"],
+            answer: 0
+        },
+        {
+            q: "Which of these is non-verbal communication?",
+            options: ["Writing", "Listening", "Body language"],
+            answer: 2
+        },
+        {
+            q: "Good listening means?",
+            options: ["Interrupting speaker", "Paying attention", "Ignoring"],
+            answer: 1
+        },
+        {
+            q: "Which improves communication?",
+            options: ["Clarity", "Confusion", "Silence"],
+            answer: 0
+        },
+        {
+            q: "Eye contact shows?",
+            options: ["Confidence", "Fear", "Sleep"],
+            answer: 0
+        },
+        {
+            q: "What is feedback?",
+            options: ["Response from receiver", "Noise", "Message"],
+            answer: 0
+        },
+        {
+            q: "Which is written communication?",
+            options: ["Email", "Gesture", "Speech"],
+            answer: 0
+        },
+        {
+            q: "Barriers to communication include?",
+            options: ["Noise", "Clarity", "Listening"],
+            answer: 0
+        },
+        {
+            q: "Effective communication requires?",
+            options: ["Understanding", "Guessing", "Forgetting"],
+            answer: 0
+        }
+    ];
+
+    let index = 0;
+    let score = 0;
+    let time = 10;
+    let timer;
+
+    function loadQuestion() {
+        clearInterva
